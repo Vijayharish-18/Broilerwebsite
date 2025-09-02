@@ -1,0 +1,179 @@
+[
+  {
+    "name": "vhk",
+    "phone": "9655049073",
+    "email": "iamharish@gmail.com",
+    "address": "coimbatore",
+    "city": "coimbatore",
+    "pincode": "624614",
+    "cart": [
+      {
+        "name": "Whole Chicken",
+        "price": 200,
+        "quantity": 1
+      },
+      {
+        "name": "Chicken Curry Cut",
+        "price": 220,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "name": "vijay",
+    "phone": "9655049073",
+    "email": "iamharish@gmail.com",
+    "address": "palani",
+    "city": "palani",
+    "pincode": "624614",
+    "cart": [
+      {
+        "name": "Chicken Curry Cut",
+        "price": 220,
+        "quantity": 1
+      },
+      {
+        "name": "Chicken Boneless",
+        "price": 280,
+        "quantity": 6
+      }
+    ]
+  },
+  {
+    "name": "vijay",
+    "phone": "9655049073",
+    "email": "iamharish@gmail.com",
+    "address": "palani",
+    "city": "coimbatore",
+    "pincode": "624614",
+    "cart": [
+      {
+        "name": "Whole Chicken",
+        "price": 200,
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "name": "vhk",
+    "phone": "9655049073",
+    "email": "iamharish@gmail.com",
+    "address": "ss",
+    "city": "palani",
+    "pincode": "624614",
+    "cart": [
+      {
+        "name": "Chicken Curry Cut",
+        "price": 220,
+        "quantity": 3
+      }
+    ]
+  },
+  {
+    "name": "vhk",
+    "phone": "9655049073",
+    "email": "iamharish@gmail.com",
+    "address": "f",
+    "city": "palani",
+    "pincode": "624614",
+    "cart": [
+      {
+        "name": "Chicken Boneless",
+        "price": 280,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "name": "vhk",
+    "phone": "9655049073",
+    "email": "iamharish@gmail.com",
+    "address": "s",
+    "city": "palani",
+    "pincode": "624614",
+    "cart": [
+      {
+        "name": "Chicken Curry Cut",
+        "price": 220,
+        "quantity": 5
+      }
+    ],
+    "payment": {
+      "method": "Cash on Delivery"
+    }
+  },
+  {
+    "name": "vhk",
+    "phone": "9655049073",
+    "email": "iamharish@gmail.com",
+    "address": "z",
+    "city": "coimbatore",
+    "pincode": "624614",
+    "cart": [
+      {
+        "name": "Chicken Boneless",
+        "price": 280,
+        "quantity": 1
+      }
+    ],
+    "payment": {
+      "method": "Online Payment",
+      "cardNumber": "123456789552",
+      "cardExpiry": "06/02",
+      "cardCvv": "123"
+    }
+  },
+  {
+    "name": "vhk",
+    "phone": "9655049073",
+    "email": "iamharish@gmail.com",
+    "address": "s",
+    "city": "palani",
+    "pincode": "624614",
+    "cart": [
+      {
+        "name": "Chicken Boneless",
+        "price": 280,
+        "quantity": 1
+      },
+      {
+        "name": "Chicken Legs",
+        "price": 250,
+        "quantity": 1
+      }
+    ],
+    "payment": {
+      "method": "UPI",
+      "upiTxn": "12345688"
+    }
+  },
+  {
+    "name": "vhk",
+    "phone": "9655049073",
+    "email": "iamharish@gmail.com",
+    "address": "d",
+    "city": "palani",
+    "pincode": "624614",
+    "cart": [
+      {
+        "name": "Whole Chicken",
+        "price": 200,
+        "quantity": 8
+      },
+      {
+        "name": "Chicken Wings",
+        "price": 230,
+        "quantity": 1
+      },
+      {
+        "name": "Chicken Curry Cut",
+        "price": 220,
+        "quantity": 1
+      }
+    ],
+    "payment": {
+      "method": "UPI",
+      "upiTxn": "dddd"
+    }
+  }
+]

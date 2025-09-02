@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshBroilers - Premium Chicken Shop</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #3498db; /* Changed from #ff6b6b (red) to #3498db (blue) */
+            --secondary: #4ecdc4;
+            --accent: #ffe66d;
+            --dark: #181a20;
+            --light: #23262f;
+            --gray: #8b8b8b;
+            --text: #f5f6fa;
+            --card: #23262f;
+            --border: #2d303a;
+        }
+        
+        body {
+            background-color: var(--dark);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--card);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s, background 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav ul li a:hover, 
+        nav ul li a.active {
+            color: var(--primary);
+            background-color: rgba(52, 152, 219, 0.1); /* Updated rgba for blue */
+        }
+        
+        .cart-icon {
+            position: relative;
+            margin-left: 20px;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--primary);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(24,26,32,0.85), rgba(24,26,32,0.85)), url('c:/Users/iamha/OneDrive/Desktop/vj/9b58f0544f15835c8dba6ce7dcb42ae5.jpg');
+            background-size: cover;
+            background-position: center;
+            color: var(--text);
+            text-align: center;
+            padding: 100px 20px;
+            margin-bottom: 40px;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: var(--primary);
+            color: var(--dark);
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: background-color 0.3s, color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #217dbb; /* Darker blue for hover */
+            color: #fff;
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: var(--dark);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #38b6a8;
+            color: #fff;
+        }
+        
+        /* Products Section */
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 15px;
+            color: var(--accent);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+        
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .product-card {
+            background-color: var(--card);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid var(--border);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 8px 24px rgba(255,107,107,0.15);
+        }
+        
+        .product-img {
+            height: 200px;
+            background-color: #23262f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        
+        .product-price {
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+        
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .product-rating {
+            color: var(--accent);
+        }
+        
+        .add-to-cart {
+            background-color: var(--primary);
+            color: var(--dark);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        .add-to-cart:hover {
+            background-color: #217dbb; /* Darker blue for hover */
+            color: #fff;
+        }
+        
+        /* About Section */
+        .about {
+            padding: 60px 0;
+            background-color: var(--card);
+            margin-bottom: 40px;
+            border-radius: 8px;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            height: 300px;
+            background-color: #23262f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            border-radius: 8px;
+           
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .about-text h2 {
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--card);
+            color: var(--text);
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            color: var(--accent);
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--primary);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #bdbdbd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--primary);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.08);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            color: var(--accent);
+            transition: background-color 0.3s, color 0.3s;
+            font-weight: bold;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary);
+            color: #fff;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 0.9rem;
+            color: #bdbdbd;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-wrap: wrap;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav {
+                width: 100%;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease-in;
+            }
+            
+            nav.active {
+                max-height: 300px;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                padding: 20px 0;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+        }
+        
+        /* Page Styles */
+        .page {
+            display: none;
+            padding: 40px 0;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        /* Cart Page */
+        .cart-items {
+            margin-bottom: 30px;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .cart-item-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            background-color: #23262f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            border-radius: 4px;
+        }
+        
+        .cart-item-details h3 {
+            margin-bottom: 5px;
+            color: var(--text);
+        }
+        
+        .cart-item-price {
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            background-color: #23262f;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            color: var(--text);
+            font-size: 1.1rem;
+        }
+        
+        .quantity-btn:hover {
+            background-color: var(--primary);
+            color: #fff;
+        }
+        
+        .cart-item-remove {
+            color: var(--primary);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        
+        .cart-total {
+            text-align: right;
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+        }
+        
+        .cart-total span {
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .checkout-form {
+            background-color: var(--card);
+            padding: 30px;
+            border-radius: 2%;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--accent);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 1rem;
+            background: var(--light);
+            color: var(--text);
+        }
+        
+        /* Contact Page */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .contact-card {
+            background-color: var(--card);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+        
+        .contact-card i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .contact-card h3 {
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+        
+        .map {
+            margin-top: 40px;
+            height: 300px;
+            background-color: #23262f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo" onclick="showPage('home')">
+                <span>FreshBroilers</span>
+            </a>
+            
+            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+            
+            <nav id="main-nav">
+                <ul>
+                    <li><a href="#" class="active" onclick="showPage('home')">Home</a></li>
+                    <li><a href="#" onclick="showPage('products')">Products</a></li>
+                    <li><a href="#" onclick="showPage('about')">About Us</a></li>
+                    <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+                    <li class="cart-icon">
+                        <a href="#" onclick="showPage('cart')">
+                            🛒 <span class="cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <div class="hero" style="background: linear-gradient(rgba(24,26,32,0.85), rgba(24,26,32,0.85)), url('c:/Users/iamha/OneDrive/Desktop/vj/9b58f0544f15835c8dba6ce7dcb42ae5.jpg'); background-size: cover; background-position: center; color: var(--text); text-align: center; padding: 100px 20px; margin-bottom: 40px;">
+            <div class="container">
+                <h1>Fresh & Healthy Broiler Chicken</h1>
+                <p>We deliver farm-fresh, high-quality chicken right to your doorstep. Order now for the best taste and nutrition!</p>
+                <a href="#" class="btn" onclick="showPage('products')">Shop Now</a>
+            </div>
+        </div>
+
+        <div class="container">
+            <h2 class="section-title">Our Products</h2>
+            <div class="products">
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="c:\Users\iamha\OneDrive\Desktop\vj\whole.webp" alt="Whole Chicken" style="width:100%;height:200px;object-fit:cover;border-radius:8px;" />
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Whole Chicken</h3>
+                        <p class="product-price">₹200/kg</p>
+                        <div class="product-meta">
+                            <div class="product-rating">★★★★★</div>
+                            <button class="add-to-cart" data-name="Whole Chicken" onclick="addToCart('Whole Chicken', 200, 1)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="c:\Users\iamha\OneDrive\Desktop\vj\currycut.avif" alt="Chicken Curry Cut" style="width:100%;height:200px;object-fit:cover;border-radius:8px;" />
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Chicken Curry Cut</h3>
+                        <p class="product-price">₹220/kg</p>
+                        <div class="product-meta">
+                            <div class="product-rating">★★★★☆</div>
+                            <button class="add-to-cart" data-name="Chicken Curry Cut" onclick="addToCart('Chicken Curry Cut', 220, 1)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="c:/Users/iamha/OneDrive/Desktop/vj/bonelss.jpg" alt="Chicken Boneless" style="width:100%;height:200px;object-fit:cover;border-radius:8px;" />
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Chicken Boneless</h3>
+                        <p class="product-price">₹280/kg</p>
+                        <div class="product-meta">
+                            <div class="product-rating">★★★★★</div>
+                            <button class="add-to-cart" data-name="Chicken Boneless" onclick="addToCart('Chicken Boneless', 280, 1)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="c:\Users\iamha\OneDrive\Desktop\vj\leg.avif" alt="Chicken Legs" style="width:100%;height:200px;object-fit:cover;border-radius:8px;" />
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Chicken Legs</h3>
+                        <p class="product-price">₹250/kg</p>
+                        <div class="product-meta">
+                            <div class="product-rating">★★★★☆</div>
+                            <button class="add-to-cart" data-name="Chicken Legs" onclick="addToCart('Chicken Legs', 250, 1)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="about">
+                <div class="about-content">
+                    <div class="about-image">
+                        <img src="c:\Users\iamha\OneDrive\Desktop\vj\1.jpg" alt="Our Farm" style="width:100%;height:340px;object-fit:cover;border-radius:8px; padding: 30px;" />
+                    </div>
+                    <div class="about-text">
+                        <h2>About FreshBroilers</h2>
+                        <p>We are a trusted provider of high-quality broiler chicken in India. Our chickens are raised in hygienic conditions with proper nutrition and care.</p>
+                        <p>We follow strict quality control measures to ensure that our customers get the freshest and healthiest chicken products.</p><br>
+                        <a href="#" class="btn" onclick="showPage('about')">Read More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Page -->
+    <div id="products" class="page">
+        <div class="container">
+            <h2 class="section-title">Our Products</h2>
+            <div class="products">
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="c:\Users\iamha\OneDrive\Desktop\vj\whole.webp" alt="Whole Chicken" style="width:100%;height:200px;object-fit:cover;border-radius:8px;" />
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Whole Chicken</h3>
+                        <p class="product-price">₹200/kg</p>
+                        <div class="product-meta">
+                            <div class="product-rating">★★★★★</div>
+                            <button class="add-to-cart" data-name="Whole Chicken" onclick="addToCart('Whole Chicken', 200, 1)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="c:\Users\iamha\OneDrive\Desktop\vj\currycut.avif" alt="Chicken Curry Cut" style="width:100%;height:200px;object-fit:cover;border-radius:8px;" />
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Chicken Curry Cut</h3>
+                        <p class="product-price">₹220/kg</p>
+                        <div class="product-meta">
+                            <div class="product-rating">★★★★☆</div>
+                            <button class="add-to-cart" data-name="Chicken Curry Cut" onclick="addToCart('Chicken Curry Cut', 220, 1)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="c:/Users/iamha/OneDrive/Desktop/vj/bonelss.jpg" alt="Chicken Boneless" style="width:100%;height:200px;object-fit:cover;border-radius:8px;" />
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Chicken Boneless</h3>
+                        <p class="product-price">₹280/kg</p>
+                        <div class="product-meta">
+                            <div class="product-rating">★★★★★</div>
+                            <button class="add-to-cart" data-name="Chicken Boneless" onclick="addToCart('Chicken Boneless', 280, 1)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="c:\Users\iamha\OneDrive\Desktop\vj\leg.avif" alt="Chicken Legs" style="width:100%;height:200px;object-fit:cover;border-radius:8px;" />
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Chicken Legs</h3>
+                        <p class="product-price">₹250/kg</p>
+                        <div class="product-meta">
+                            <div class="product-rating">★★★★☆</div>
+                            <button class="add-to-cart" data-name="Chicken Legs" onclick="addToCart('Chicken Legs', 250, 1)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="c:\Users\iamha\OneDrive\Desktop\vj\wings.avif" alt="Chicken Wings" style="width:100%;height:200px;object-fit:cover;border-radius:8px;" />
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Chicken Wings</h3>
+                        <p class="product-price">₹230/kg</p>
+                        <div class="product-meta">
+                            <div class="product-rating">★★★★☆</div>
+                            <button class="add-to-cart" data-name="Chicken Wings" onclick="addToCart('Chicken Wings', 230, 1)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src=" c:\Users\iamha\OneDrive\Desktop\vj\liver.webp" alt="Chicken Liver" style="width:100%;height:200px;object-fit:cover;border-radius:8px;" />
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Chicken Liver</h3>
+                        <p class="product-price">₹180/kg</p>
+                        <div class="product-meta">
+                            <div class="product-rating">★★★★☆</div>
+                            <button class="add-to-cart" data-name="Chicken Liver" onclick="addToCart('Chicken Liver', 180, 1)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="c:/Users/iamha/OneDrive/Desktop/vj/breast.jpg" alt="Chicken Breast" style="width:100%;height:200px;object-fit:cover;border-radius:8px;" />
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Chicken Breast</h3>
+                        <p class="product-price">₹300/kg</p>
+                        <div class="product-meta">
+                            <div class="product-rating">★★★★★</div>
+                            <button class="add-to-cart" data-name="Chicken Breast" onclick="addToCart('Chicken Breast', 300, 1)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="c:\Users\iamha\OneDrive\Desktop\vj/mince.png" alt="Chicken Mince" style="width:100%;height:200px;object-fit:cover;border-radius:8px;" />
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Chicken Mince</h3>
+                        <p class="product-price">₹260/kg</p>
+                        <div class="product-meta">
+                            <div class="product-rating">★★★★☆</div>
+                            <button class="add-to-cart" data-name="Chicken Mince" onclick="addToCart('Chicken Mince', 260, 1)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page">
+        <div class="container">
+            <h2 class="section-title">About Us</h2>
+            
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="c:/Users/iamha/OneDrive/Desktop/vj/farm chick.jpg" alt="Our Farm" style="width:100%;height:300px;object-fit:cover;border-radius:8px;" />
+                </div>
+                <div class="about-text">
+                    <h2>Our Story</h2>
+                    <p>FreshBroilers was established in 2010 with a mission to provide high-quality, fresh chicken to Indian households. We started as a small local shop and have grown to become a trusted name in the industry.</p>
+                    <p>Our commitment to quality and customer satisfaction has been the driving force behind our success.</p>
+                </div>
+            </div>
+            
+            <div class="about-content" style="margin-top: 40px;">
+                <div class="about-text">
+                    <h2>Our Process</h2>
+                    <p>We follow a strict farm-to-table process to ensure the highest quality standards:</p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Chickens are raised in hygienic conditions with proper ventilation</li>
+                        <li>Fed with nutritious feed without harmful additives</li>
+                        <li>Regular health check-ups by veterinarians</li>
+                        <li>Processing in modern, clean facilities</li>
+                        <li>Quick delivery to maintain freshness</li>
+                    </ul>
+                </div>
+                <div class="about-image">
+                    <img src="c:\Users\iamha\OneDrive\Desktop\vj\qualityass.jpg" alt="Processing" style="width:100%;height:300px;object-fit:cover;border-radius:8px;" />
+                </div>
+            </div>
+            
+            <div class="about-content" style="margin-top: 40px;">
+                <div class="about-image">
+                    <img src="c:\Users\iamha\OneDrive\Desktop\vj\process.jpg" alt="Quality" style="width:100%;height:300px;object-fit:cover;border-radius:8px;" />
+                </div>
+                <div class="about-text">
+                    <h2>Quality Assurance</h2>
+                    <p>We take quality seriously. All our products undergo multiple quality checks:</p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>FSSAI certified processing units</li>
+                        <li>Regular laboratory testing</li>
+                        <li>Hygiene and sanitation protocols</li>
+                        <li>Temperature-controlled storage and transportation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            
+            <div class="contact-info">
+                <div class="contact-card">
+                    <div>📍</div>
+                    <h3>Address</h3>
+                    <p>123 Poultry Lane, Broiler City, Coimbatore, Tamil Nadu, India - 400001</p>
+                </div>
+                
+                <div class="contact-card">
+                    <div>📞</div>
+                    <h3>Phone</h3>
+                    <p>+91 9655049073</p>
+                </div>
+                
+                <div class="contact-card">
+                    <div>✉️</div>
+                    <h3>Email</h3>
+                    <p>iamharish650@gmail.com</p>
+                </div>
+            </div>
+            
+            <div class="map">
+                Google Maps Location - FreshBroilers, Coimbatore, India
+            </div>
+            
+            <div style="margin-top: 40px;">
+                <h3 style="text-align: center; margin-bottom: 20px;">Business Hours</h3>
+                <div style="display: flex; justify-content: center;">
+                    <table style="border-collapse: collapse; width: 300px;">
+                        <tr>
+                            <td style="padding: 10px; border-bottom: 1px solid #ddd;">Monday - Saturday</td>
+                            <td style="padding: 10px; border-bottom: 1px solid #ddd;">8:00 AM - 8:00 PM</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px; border-bottom: 1px solid #ddd;">Sunday</td>
+                            <td style="padding: 10px; border-bottom: 1px solid #ddd;">9:00 AM - 6:00 PM</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Page -->
+    <div id="cart" class="page">
+        <div id="cart-items" class="cart-items"></div>
+        <div id="cart-total" class="cart-total">₹0</div>
+        <div class="checkout-form">
+            <h3 style="margin-bottom: 20px;">Checkout Information</h3>
+            <form id="checkout-form">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="address">Delivery Address</label>
+                    <textarea id="address" class="form-control" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="city">City</label>
+                    <input type="text" id="city" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="pincode">Pincode</label>
+                    <input type="text" id="pincode" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="payment-method">Payment Method</label>
+                    <select id="payment-method" class="form-control" required>
+                        <option value="">Select Payment Method</option>
+                        <option value="cod">Cash on Delivery</option>
+                        <option value="online">Online Payment (Card)</option>
+                        <option value="upi">UPI</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Proceed to Payment</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payment Page -->
+    <div id="payment" class="page">
+        <div class="checkout-form" id="payment-form-container">
+            <!-- Payment form will be injected here -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>FreshBroilers</h3>
+                    <p>Your trusted partner for fresh and healthy chicken products. We deliver quality and taste to your doorstep.</p>
+                    <div class="social-links">
+                        <a href="#">FB</a>
+                        <a href="#">IG</a>
+                        <a href="#">TW</a>
+                        <a href="#">YT</a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" onclick="showPage('home')">Home</a></li>
+                        <li><a href="#" onclick="showPage('products')">Products</a></li>
+                        <li><a href="#" onclick="showPage('about')">About Us</a></li>
+                        <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li>123 Poultry Lane, Broiler City</li>
+                        <li>Coimbatore, India - 400001</li>
+                        <li>+91 9655049073</li>
+                        <li>info@freshbroilers.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 FreshBroilers. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Cart functionality
+        let cart = [];
+        const cartCount = document.querySelector('.cart-count');
+        let cartItems = document.getElementById('cart-items');
+        let cartTotal = document.getElementById('cart-total');
+        let checkoutForm = document.getElementById('checkout-form');
+        let orderDataTemp = null; // Store order data between pages
+
+        function addToCart(name, price, quantity) {
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cart.push({ name, price, quantity });
+            }
+            updateCart();
+            updateAddToCartButtons(); // <-- Fix: update button label after adding
+        }
+
+        // Map product names to image paths
+        const productImages = {
+            "Whole Chicken": "c:/Users/iamha/OneDrive/Desktop/vj/whole.webp",
+            "Chicken Curry Cut": "c:/Users/iamha/OneDrive/Desktop/vj/currycut.avif",
+            "Chicken Boneless": "c:/Users/iamha/OneDrive/Desktop/vj/bonelss.jpg",
+            "Chicken Legs": "c:/Users/iamha/OneDrive/Desktop/vj/leg.avif",
+            "Chicken Wings": "c:/Users/iamha/OneDrive/Desktop/vj/wings.avif",
+            "Chicken Liver": "c:/Users/iamha/OneDrive/Desktop/vj/liver.webp",
+            "Chicken Breast": "c:/Users/iamha/OneDrive/Desktop/vj/breast.jpg",
+            "Chicken Mince": "c:/Users/iamha/OneDrive/Desktop/vj/mince.png"
+        };
+
+        function updateCart() {
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            if (!cartItems) cartItems = document.getElementById('cart-items');
+            if (!cartTotal) cartTotal = document.getElementById('cart-total');
+            if (!cartItems || !cartTotal) return;
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p>Your cart is empty</p>';
+                cartTotal.textContent = '₹0';
+                return;
+            }
+            let cartHTML = '';
+            let total = 0;
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                const imgSrc = productImages[item.name] || '';
+                cartHTML += `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <div class="cart-item-img">
+                                ${imgSrc ? `<img src="${imgSrc}" alt="${item.name}" style="width:60px;height:60px;border-radius:8px;object-fit:cover;" />` : item.name.split(' ')[0]}
+                            </div>
+                            <div class="cart-item-details">
+                                <h3>${item.name}</h3>
+                                <p class="cart-item-price">₹${item.price}/kg</p>
+                                <p style="font-size:0.95rem;color:var(--gray);margin-top:2px;">
+                                    ${item.quantity} kg × ₹${item.price} = <span style="color:var(--primary);font-weight:bold;">₹${itemTotal}</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="cart-item-quantity">
+                            <button class="quantity-btn" onclick="updateQuantity(${index}, ${item.quantity - 1})">-</button>
+                            <span>${item.quantity} kg</span>
+                            <button class="quantity-btn" onclick="updateQuantity(${index}, ${item.quantity + 1})">+</button>
+                        </div>
+                        <div class="cart-item-total">₹${itemTotal}</div>
+                        <button class="cart-item-remove" onclick="removeFromCart(${index})">×</button>
+                    </div>
+                `;
+            });
+            cartItems.innerHTML = cartHTML;
+            cartTotal.textContent = `₹${total}`;
+        }
+
+        function updateQuantity(index, newQuantity) {
+            if (newQuantity < 1) {
+                removeFromCart(index);
+                return;
+            }
+            cart[index].quantity = newQuantity;
+            updateCart();
+            updateAddToCartButtons(); // <-- Fix: update button label after quantity change
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+            updateAddToCartButtons(); // <-- Fix: update button label after removal
+        }
+
+        // Fix: Show quantity on "Add to Cart" button
+        function updateAddToCartButtons() {
+            // For each product in cart, update its button label
+            cart.forEach(item => {
+                document.querySelectorAll(`button.add-to-cart[data-name="${item.name}"]`).forEach(btn => {
+                    btn.textContent = `Add to Cart (${item.quantity})`;
+                });
+            });
+            // For products not in cart, reset button label
+            document.querySelectorAll('button.add-to-cart').forEach(btn => {
+                const name = btn.getAttribute('data-name');
+                if (!cart.find(item => item.name === name)) {
+                    btn.textContent = 'Add to Cart';
+                }
+            });
+        }
+
+        // Handle checkout form submission (Cart Page)
+        document.addEventListener('DOMContentLoaded', function() {
+            checkoutForm = document.getElementById('checkout-form');
+            if (checkoutForm) {
+                checkoutForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    if (cart.length === 0) {
+                        alert('Your cart is empty. Please add items to your cart before placing an order.');
+                        return;
+                    }
+                    const paymentType = document.getElementById('payment-method').value;
+                    if (!paymentType) {
+                        alert('Please select a payment method.');
+                        return;
+                    }
+                    orderDataTemp = {
+                        name: document.getElementById('name').value,
+                        phone: document.getElementById('phone').value,
+                        email: document.getElementById('email').value,
+                        address: document.getElementById('address').value,
+                        city: document.getElementById('city').value,
+                        pincode: document.getElementById('pincode').value,
+                        cart: cart,
+                        payment: { method: paymentType === 'cod' ? 'Cash on Delivery' : (paymentType === 'online' ? 'Online Payment' : 'UPI') }
+                    };
+                    if (paymentType === 'cod') {
+                        // Place order directly
+                        placeOrder(orderDataTemp);
+                    } else {
+                        // Go to payment page and render correct form
+                        renderPaymentForm(paymentType);
+                        showPage('payment');
+                    }
+                });
+            }
+        });
+
+        // Render payment form based on method
+        function renderPaymentForm(paymentType) {
+            const container = document.getElementById('payment-form-container');
+            if (!container) return;
+            if (paymentType === 'online') {
+                container.innerHTML = `
+                    <h3 style="margin-bottom: 20px;">Online Payment (Card)</h3>
+                    <form id="payment-form">
+                        <div class="form-group">
+                            <label for="card-number">Card Number</label>
+                            <input type="text" id="card-number" class="form-control" maxlength="16" placeholder="1234 5678 9012 3456" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="card-expiry">Expiry Date</label>
+                            <input type="text" id="card-expiry" class="form-control" maxlength="5" placeholder="MM/YY" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="card-cvv">CVV</label>
+                            <input type="password" id="card-cvv" class="form-control" maxlength="3" placeholder="123" required>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;">Pay & Place Order</button>
+                    </form>
+                `;
+            } else if (paymentType === 'upi') {
+                container.innerHTML = `
+                    <h3 style="margin-bottom: 20px;">UPI Payment</h3>
+                    <div style="text-align:center;margin-bottom:20px;">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?data=upi://pay?pa=yourupiid@upi&pn=FreshBroilers&am=${cart.reduce((t, i) => t + i.price * i.quantity, 0)}&cu=INR&tn=Order%20Payment" alt="UPI QR" style="width:200px;height:200px;border-radius:8px;background:#fff;" />
+                        <p style="margin-top:10px;color:var(--accent);">Scan this QR with any UPI app to pay</p>
+                    </div>
+                    <form id="payment-form">
+                        <div class="form-group">
+                            <label for="upi-txn">Enter UPI Transaction/Reference ID</label>
+                            <input type="text" id="upi-txn" class="form-control" placeholder="Transaction ID" required>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;">Confirm & Place Order</button>
+                    </form>
+                `;
+            }
+            // Attach payment form handler
+            setTimeout(attachPaymentFormHandler, 100);
+        }
+
+        function attachPaymentFormHandler() {
+            const paymentForm = document.getElementById('payment-form');
+            if (!paymentForm) return;
+            paymentForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const container = document.getElementById('payment-form-container');
+                if (orderDataTemp.payment.method === 'Online Payment') {
+                    // Validate card fields
+                    const cardNumber = document.getElementById('card-number').value.trim();
+                    const cardExpiry = document.getElementById('card-expiry').value.trim();
+                    const cardCvv = document.getElementById('card-cvv').value.trim();
+                    if (!cardNumber || !cardExpiry || !cardCvv) {
+                        alert('Please fill all card details.');
+                        return;
+                    }
+                    orderDataTemp.payment = {
+                        method: 'Online Payment',
+                        cardNumber,
+                        cardExpiry,
+                        cardCvv
+                    };
+                } else if (orderDataTemp.payment.method === 'UPI') {
+                    // Validate UPI txn id
+                    const upiTxn = document.getElementById('upi-txn').value.trim();
+                    if (!upiTxn) {
+                        alert('Please enter your UPI Transaction/Reference ID.');
+                        return;
+                    }
+                    orderDataTemp.payment = {
+                        method: 'UPI',
+                        upiTxn
+                    };
+                }
+                placeOrder(orderDataTemp);
+            });
+        }
+
+        function placeOrder(orderData) {
+            fetch('http://localhost:3000/api/order', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(orderData)
+            })
+            .then(res => {
+                if (!res.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return res.json();
+            })
+            .then(data => {
+                alert('Order placed successfully! We will contact you shortly for confirmation.');
+                cart = [];
+                updateCart();
+                // Reset forms and go to home
+                if (checkoutForm) checkoutForm.reset();
+                showPage('home');
+            })
+            .catch((err) => {
+                alert('There was an error placing your order. Please try again.\n' + err.message);
+            });
+        }
+
+        // Page navigation functionality
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active');
+            });
+            if (pageId === 'cart') {
+                cartItems = document.getElementById('cart-items');
+                cartTotal = document.getElementById('cart-total');
+                updateCart();
+            }
+            updateAddToCartButtons(); // <-- Fix: update button label on page change
+            window.scrollTo(0, 0);
+            document.getElementById('main-nav').classList.remove('active');
+        }
+
+        function toggleMenu() {
+            const nav = document.getElementById('main-nav');
+            nav.classList.toggle('active');
+        }
+
+        updateCart();
+        updateAddToCartButtons(); // <-- Fix: update button label on initial load
+    </script>
+</body>
+</html>
